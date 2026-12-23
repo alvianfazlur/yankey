@@ -17,7 +17,7 @@ final class FloatingPanel: NSPanel {
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         hidesOnDeactivate = false
         isReleasedWhenClosed = false
-        isMovableByWindowBackground = true
+        isMovableByWindowBackground = false
         isOpaque = false
         backgroundColor = .clear
         hasShadow = true
@@ -49,7 +49,7 @@ final class PanelController: ObservableObject {
 
     func show() {
         let panel = self.panel ?? makePanel()
-        if !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(panel.frame) }) { place(panel) }
+        place(panel)
         panel.orderFrontRegardless()
         panel.makeKey()
         showCount += 1
@@ -76,13 +76,11 @@ final class PanelController: ObservableObject {
         host.layer?.cornerRadius = 12
         host.layer?.masksToBounds = true
         panel.contentView = host
-        let hadSavedFrame = UserDefaults.standard.string(forKey: "NSWindow Frame YanKeyPanel") != nil
-        panel.setFrameAutosaveName("YanKeyPanel")
-        if !hadSavedFrame { place(panel) }
         self.panel = panel
         return panel
     }
 
+    /// Fixed top-right corner of the screen under the mouse.
     private func place(_ panel: NSPanel) {
         let screen = NSScreen.screens.first { NSMouseInRect(NSEvent.mouseLocation, $0.frame, false) } ?? NSScreen.main
         guard let f = screen?.visibleFrame else { return }
