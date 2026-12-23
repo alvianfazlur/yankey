@@ -1,8 +1,8 @@
 # Tap lives in the same repo (Casks/ at root), so no separate homebrew-tap repo is needed.
 # Then: brew tap alvianfazlur/yankey https://github.com/alvianfazlur/yankey && brew install --cask yankey
 cask "yankey" do
-  version "0.3.0"
-  sha256 "cbcb3110d60fa7b85f3b3b4ea548c45b4fd5c6db597d0c8e60f9839b8685dd0f"
+  version "0.3.1"
+  sha256 "69b7a0e6dda0a47657714848f49b39ec968ac0f1a5b89a5bf72f35672fcb7ba2"
 
   url "https://github.com/alvianfazlur/yankey/releases/download/v#{version}/YanKey-#{version}.zip"
   name "YanKey"
